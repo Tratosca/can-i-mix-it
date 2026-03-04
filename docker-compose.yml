@@ -1,0 +1,13 @@
+services:
+  can-i-mix-it:
+    build: .
+    container_name: can-i-mix-it
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - reverse-proxy
+
+networks:
+  reverse-proxy:
+    external: true

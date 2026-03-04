@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- #19: Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; worker-src 'self'; img-src 'self' data: blob:; media-src blob:;">
+    <title>Can I Mix It? - DJ Audio Quality Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+<div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+<div class="bg-orb bg-orb-3" aria-hidden="true"></div>
+
+<nav class="navbar">
+    <div class="navbar-brand">Can I Mix It?</div>
+    <div class="navbar-links">
+        <button class="nav-btn active" id="navAnalyze">🎵 Analyze track</button>
+        <button class="nav-btn" id="langToggle" title="Switch language">EN</button>
+        <button class="nav-btn" id="themeToggle" title="Toggle dark/light mode">🌙</button>
+    </div>
+</nav>
+
+<section class="hero" id="heroSection">
+    <h1>Can I Mix It ?</h1>
+    <p class="hero-subtitle">🎧 <strong>Your local audio inspector</strong> that analyzes every track for professional mixing</p>
+    <p class="hero-desc">Detect fake WAVs/FLACs and low-quality re-encodes before gigs or releases.</p>
+    <div class="features">
+        <div class="feature-badge"><span class="feature-icon">⚡</span> No more low quality music</div>
+        <div class="feature-badge"><span class="feature-icon">📊</span> Built for pro DJs</div>
+        <div class="feature-badge"><span class="feature-icon">🔒</span> 100% local - no upload</div>
+    </div>
+</section>
+
+<div class="drop-zone-wrapper" id="dropZoneWrapper">
+    <div class="drop-zone" id="dropZone">
+        <span class="drop-icon">🎶</span>
+        <div class="drop-title">Drop your audio file here</div>
+        <div class="drop-subtitle">or click to browse - your file never leaves your computer</div>
+        <button class="drop-btn" id="browseBtn">🎵 Choose audio file</button>
+        <div class="drop-formats">WAV · FLAC · MP3 · AAC · OGG · AIFF · M4A · Opus - max 500 MB</div>
+    </div>
+    <input type="file" id="fileInput" accept="audio/*,.wav,.flac,.mp3,.aac,.ogg,.aiff,.aif,.m4a,.wma,.opus">
+</div>
+
+<section class="how-section" id="howSection">
+    <h2 class="how-title">How does it work?</h2>
+    <p class="how-subtitle">A fully local, multi-dimensional audio analysis pipeline - nothing leaves your browser.</p>
+
+    <h3 class="how-section-heading">3 simple steps</h3>
+    <div class="how-steps">
+        <div class="how-step">
+            <div class="how-step-number">1</div>
+            <h4 class="how-step-title">Drop your file</h4>
+            <p class="how-step-desc">Drag & drop any audio file (WAV, FLAC, MP3, AAC, OGG, AIFF, M4A, Opus). It is decoded locally via the Web Audio API.</p>
+        </div>
+        <div class="how-step">
+            <div class="how-step-number">2</div>
+            <h4 class="how-step-title">Instant analysis</h4>
+            <p class="how-step-desc">Six independent analysis modules run in a Web Worker to measure every dimension of audio quality.</p>
+        </div>
+        <div class="how-step">
+            <div class="how-step-number">3</div>
+            <h4 class="how-step-title">Get your verdict</h4>
+            <p class="how-step-desc">A weighted penalty system produces a 0–100 Club quality score with detailed per-category breakdown.</p>
+        </div>
+    </div>
+
+    <h3 class="how-section-heading">What we measure</h3>
+    <div class="how-grid">
+        <div class="how-card">
+            <div class="how-card-icon">📊</div>
+            <h4 class="how-card-title">Frequency spectrum</h4>
+            <p class="how-card-desc">32 768-point FFT with Hann windowing detects the effective high-frequency cutoff, spectral wall steepness, rolloff, and centroid - revealing lossy encoding and transcodes.</p>
+        </div>
+        <div class="how-card">
+            <div class="how-card-icon">🔊</div>
+            <h4 class="how-card-title">Dynamics & levels</h4>
+            <p class="how-card-desc">Peak/RMS dynamic range (TT DR method), true peak with 4× oversampling (ITU-R BS.1770), clipping detection, and crest factor analysis.</p>
+        </div>
+        <div class="how-card">
+            <div class="how-card-icon">🎚️</div>
+            <h4 class="how-card-title">Loudness (LUFS)</h4>
+            <p class="how-card-desc">Integrated and short-term loudness per EBU R128 / ITU-R BS.1770-4, plus Loudness Range (LRA) for consistent club playback.</p>
+        </div>
+        <div class="how-card">
+            <div class="how-card-icon">🎧</div>
+            <h4 class="how-card-title">Stereo field</h4>
+            <p class="how-card-desc">Full-band, HF, and sub-bass (&lt;120 Hz) correlation analysis. Detects mono duplicates, suspect stereo, and sub phase issues critical for club systems.</p>
+        </div>
+        <div class="how-card">
+            <div class="how-card-icon">🔍</div>
+            <h4 class="how-card-title">Artifacts detection</h4>
+            <p class="how-card-desc">Pre-echo events typical of low-bitrate MP3, residual noise floor, codec blockiness, and abnormal HF energy drops.</p>
+        </div>
+        <div class="how-card">
+            <div class="how-card-icon">⚠️</div>
+            <h4 class="how-card-title">Transcode detection</h4>
+            <p class="how-card-desc">Compares the measured spectral cutoff against expected values for the declared codec/bitrate. Detects upsampling, spectral walls, and fake lossless files.</p>
+        </div>
+    </div>
+
+    <h3 class="how-section-heading">Scoring methodology</h3>
+    <p class="how-scoring-intro">Every track starts at 100/100. Each detected issue subtracts penalty points. Final score = 100 − total penalties.</p>
+    <div class="how-scoring-grid">
+        <div class="how-scoring-cat">
+            <div class="how-scoring-cat-head">
+                <span class="how-scoring-cat-name">Bandwidth</span>
+                <span class="how-scoring-cat-range">0–40 pts</span>
+            </div>
+            <p class="how-scoring-cat-desc">The heaviest category. Penalty ramps steeply below 16 kHz - no high frequencies means the track is not mixable.</p>
+        </div>
+        <div class="how-scoring-cat">
+            <div class="how-scoring-cat-head">
+                <span class="how-scoring-cat-name">Dynamics</span>
+                <span class="how-scoring-cat-range">0–20 pts</span>
+            </div>
+            <p class="how-scoring-cat-desc">Dynamic range compression, clipping events, and true peak above 0 dBTP.</p>
+        </div>
+        <div class="how-scoring-cat">
+            <div class="how-scoring-cat-head">
+                <span class="how-scoring-cat-name">Transcode</span>
+                <span class="how-scoring-cat-range">0–20 pts</span>
+            </div>
+            <p class="how-scoring-cat-desc">Spectral wall, cutoff mismatch vs. declared bitrate, upsampling, and fake lossless detection.</p>
+        </div>
+        <div class="how-scoring-cat">
+            <div class="how-scoring-cat-head">
+                <span class="how-scoring-cat-name">Stereo</span>
+                <span class="how-scoring-cat-range">0–15 pts</span>
+            </div>
+            <p class="how-scoring-cat-desc">Sub-bass phase issues below 150 Hz are heavily penalized - critical for club PA systems.</p>
+        </div>
+        <div class="how-scoring-cat">
+            <div class="how-scoring-cat-head">
+                <span class="how-scoring-cat-name">Artifacts</span>
+                <span class="how-scoring-cat-range">0–5 pts</span>
+            </div>
+            <p class="how-scoring-cat-desc">Pre-echo, high noise floor, and codec blockiness. Informational - low weight.</p>
+        </div>
+    </div>
+    <p class="how-scoring-weights">Penalty weights are directly embedded in the point values: bandwidth and transcode issues carry the heaviest penalties because they indicate a fundamentally degraded track that cannot be fixed.</p>
+    <p class="how-scoring-scale">85+ = Excellent · 70+ = Good · 55+ = Acceptable · 35+ = Poor · &lt;35 = Very Poor</p>
+</section>
+
+<div class="progress-section" id="progressSection">
+    <div class="progress-card">
+        <div class="progress-file">
+            <div class="progress-file-icon">🎵</div>
+            <div class="progress-file-info">
+                <h3 id="progressFileName">track.wav</h3>
+                <span id="progressFileSize">0 MB</span>
+            </div>
+        </div>
+        <!-- #43: ARIA progressbar -->
+        <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progressBar"
+                 role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"
+                 aria-label="Analysis progress"></div>
+        </div>
+        <div class="progress-status">
+            <span class="progress-spinner"></span>
+            <span id="progressText">Decoding audio...</span>
+            <!-- #26: Cancel button -->
+            <button class="progress-cancel-btn" id="cancelBtn" aria-label="Cancel analysis">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- #43: ARIA live region for results -->
+<div class="results-section" id="resultsSection" aria-live="polite"></div>
+
+<!-- Full-page drop overlay (shown when dragging a file over results) -->
+<div class="drop-overlay" id="dropOverlay">
+    <div class="drop-overlay-content">
+        <span class="drop-overlay-icon">🎶</span>
+        <div class="drop-overlay-title" id="dropOverlayTitle">Drop to analyze a new track</div>
+        <div class="drop-overlay-subtitle" id="dropOverlaySubtitle">The current results will be replaced</div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>Can I Mix It? - Local audio quality analysis for DJs. No data ever leaves your browser.</p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
